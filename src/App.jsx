@@ -1,16 +1,19 @@
-//import { useState } from "react";
+import { useState } from "react";
+import TopBar from "./components/layouts/Topbar";
+import Dashboard from "./Pages/Dashboard";
 
 function App() {
+  const [search, setSearch] = useState("");
+
   return (
     <>
-      <div>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+      <div className="flex">
+        {/*Sidebar will go here */}
+        <div className="flex-1">
+          <TopBar search={search} setSearch={setSearch} />
+          <Dashboard search={search} />
+        </div>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
   );
 }
