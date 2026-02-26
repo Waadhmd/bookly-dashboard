@@ -1,8 +1,8 @@
-import { useState } from "react";
+//import { useState } from "react";
 import BookCard from "../components/BookCard";
 
-export default function Dashboard({ search, books }) {
-  const [selectedBook, setSelectedBook] = useState(null);
+export default function Dashboard({ search, books, onViewBook }) {
+  //const [selectedBook, setSelectedBook] = useState(null);
   console.log(books, "books");
   const filterBooks = books.filter(
     (book) =>
@@ -15,7 +15,7 @@ export default function Dashboard({ search, books }) {
       {/*Grid */}
       <div className="grid grid-cols-3 gap-6">
         {filterBooks.map((book) => (
-          <BookCard key={book.id} book={book} onView={setSelectedBook} />
+          <BookCard key={book.id} book={book} onView={onViewBook} />
         ))}
       </div>
       {filterBooks.length === 0 && (
