@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { mockbooks } from "../data/Mockbooks";
 import BookCard from "../components/BookCard";
 
-export default function Dashboard({ search }) {
+export default function Dashboard({ search, books }) {
   const [selectedBook, setSelectedBook] = useState(null);
-
-  const filterBooks = mockbooks.filter(
+  console.log(books, "books");
+  const filterBooks = books.filter(
     (book) =>
       book.title.toLowerCase().includes(search.toLowerCase()) ||
       book.author.toLowerCase().includes(search.toLowerCase()) ||

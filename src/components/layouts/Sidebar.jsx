@@ -1,33 +1,47 @@
 import { LayoutDashboard, PlusCircle, Tag, Star, BookOpen } from "lucide-react";
 
-export default function Sidebar() {
+export default function Sidebar({ setView, currentView }) {
   const menuItems = [
-    { icon: <LayoutDashboard size={20} />, label: "Dashboard", active: true },
-    { icon: <PlusCircle size={20} />, label: "Add Book", active: false },
-    { icon: <Tag size={20} />, label: "Categories", active: false },
-    { icon: <Star size={20} />, label: "Top Rated", active: false },
+    {
+      icon: <LayoutDashboard size={20} />,
+      label: "Dashboard",
+      value: "dashboard",
+    },
+    { icon: <PlusCircle size={20} />, label: "Add Book", value: "add-book" },
+    { icon: <Tag size={20} />, label: "Categories", value: "categories" },
+    { icon: <Star size={20} />, label: "Top Rated", value: "top-rated" },
   ];
 
   return (
     <aside className="hidden md:flex w-[240px] min-h-screen bg-white border-r border-gray-200 flex-col sticky top-0">
       <div className="h-[70px] flex items-center px-6 border-b border-gray-200">
-        <span className="font-bold text-[#4F46E5]">Bookly</span>
+        <span
+          onClick={() => setView("dashboard")}
+          className="font-bold text-[#4F46E5]"
+        >
+          Bookly
+        </span>
       </div>
       {/* Navigation */}
       <nav className="flex-1 p-4 space-y-2">
-        {menuItems.map((item, index) => (
-          <button
-            key={index}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-              item.active
-                ? "bg-indigo-50 text-[#4F46E5]"
-                : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-            }`}
-          >
-            {item.icon}
-            {item.label}
-          </button>
-        ))}
+        {menuItems.map((item) => {
+          //Check if the item is currently active
+          const isActive = currentView === item.value;
+          return (
+            <button
+              key={item.value}
+              onClick={() => setView(item.value)}
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                isActive
+                  ? "bg-indigo-50 text-[#4F46E5]"
+                  : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+              }`}
+            >
+              {item.icon}
+              {item.label}
+            </button>
+          );
+        })}
       </nav>
 
       {/* Footer / User Profile Placeholder */}
