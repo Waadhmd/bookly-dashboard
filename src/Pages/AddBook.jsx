@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Camera, Save, X } from "lucide-react";
+import { Camera, Save, X, AlertCircle } from "lucide-react";
 
 export default function AddBook({ onAddBook, onCancel }) {
+  const [errors, setErrors] = useState({});
   const [formData, setFormData] = useState({
     title: "",
     author: "",
@@ -11,12 +12,28 @@ export default function AddBook({ onAddBook, onCancel }) {
     cover: "",
     description: "",
   });
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: "" }));
+    }
   };
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    //Basic validation logic
+    const newErrors = {};
+    if (!formData.title.trim()) newErrors.title = "Title is required";
+    if (!formData.author.trim()) newErrors.author = "Author is required";
+    if (!formData.price || formData.price <= 0)
+      newErrors.price = "Enter a valid price";
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return; // stop submission
+    }
     onAddBook({
       ...formData,
       id: Date.now(),
@@ -52,8 +69,17 @@ export default function AddBook({ onAddBook, onCancel }) {
                 value={formData?.title}
                 onChange={handleChange}
                 placeholder="e.g Atomic Habits"
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#2e84b3] focus:border-transparent outline-none transition-all"
+                className={`w-full px-4 py-2 rounded-lg border outline-none transition-all ${
+                  errors.title
+                    ? "border-red-500 bg-red-50"
+                    : "border-gray-300 focus:ring-2 focus:ring-[#2e84b3]"
+                }`}
               />
+              {errors.title && (
+                <p className="text-red-500 text-xs flex items-center gap-1">
+                  <AlertCircle size={12} /> {errors.title}
+                </p>
+              )}
             </div>
             {/*Author */}
             <div className="space-y-2">
@@ -66,8 +92,17 @@ export default function AddBook({ onAddBook, onCancel }) {
                 value={formData?.author}
                 onChange={handleChange}
                 placeholder="e.g James Clear"
-                className=" w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#2e84b3] focus:border-transparent outline-none transition-all"
+                className={`w-full px-4 py-2 rounded-lg border outline-none transition-all ${
+                  errors.author
+                    ? "border-red-500 bg-red-50"
+                    : "border-gray-300 focus:ring-2 focus:ring-[#2e84b3]"
+                }`}
               />
+              {errors.author && (
+                <p className="text-red-500 text-xs flex items-center gap-1">
+                  <AlertCircle size={12} /> {errors.author}
+                </p>
+              )}
             </div>
             {/*Category dropdown */}
             <div className="space-y-2">
@@ -96,8 +131,15 @@ export default function AddBook({ onAddBook, onCancel }) {
                 value={formData?.price}
                 onChange={handleChange}
                 placeholder="19.99"
-                className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#2e84b3] outline-none"
+                className={`w-full px-4 py-2 rounded-lg border outline-none transition-all ${
+                  errors.price
+                    ? "border-red-500 bg-red-50"
+                    : "border-gray-300 focus:ring-2 focus:ring-[#2e84b3]"
+                }`}
               />
+              {errors.price && (
+                <p className="text-red-500 text-xs italic">{errors.price}</p>
+              )}
             </div>
             {/* ISBN */}
             <div className="space-y-2">
