@@ -25,11 +25,19 @@ export default function BookDetailsDrawer({ book, onClose }) {
           <div className="flex-1 overflow-y-auto p-6 space-y-8">
             {/* LARGE COVER IMAGE */}
             <div className="w-full aspect-[2/3] rounded-2xl overflow-hidden shadow-lg border border-gray-100">
-              <img
-                src={book.cover || book.coverImage}
-                alt={book.title}
-                className="w-full h-full object-cover"
-              />
+              {book.cover ? (
+                <img
+                  src={book.cover}
+                  alt={book.title}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+                  <span className="text-gray-400 text-sm">
+                    No Image Available
+                  </span>
+                </div>
+              )}
             </div>
             {/*Text Content */}
             <div className="space-y-4">
@@ -48,9 +56,7 @@ export default function BookDetailsDrawer({ book, onClose }) {
                 <span className="font-bold text-yellow-700">
                   {book.rating}/5
                 </span>
-                <span className="text-sm text-yellow-600">
-                  (Community Rating)
-                </span>
+                <span className="text-sm text-yellow-600">(Bookly Rating)</span>
               </div>
               {/*All Data Grid */}
               <div className="grid grid-cols-2 gap-4 pt-4">

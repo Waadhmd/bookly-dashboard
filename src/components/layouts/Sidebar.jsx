@@ -17,7 +17,7 @@ export default function Sidebar({ setView, currentView }) {
       <div className="h-[70px] flex items-center px-6 border-b border-gray-200">
         <span
           onClick={() => setView("dashboard")}
-          className="font-bold text-[#4F46E5]"
+          className="font-bold text-[#4F46E5] cursor-pointer"
         >
           Bookly
         </span>

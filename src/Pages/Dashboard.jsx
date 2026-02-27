@@ -1,9 +1,6 @@
-//import { useState } from "react";
 import BookCard from "../components/BookCard";
 
 export default function Dashboard({ search, books, onViewBook }) {
-  //const [selectedBook, setSelectedBook] = useState(null);
-  console.log(books, "books");
   const filterBooks = books.filter(
     (book) =>
       book.title.toLowerCase().includes(search.toLowerCase()) ||

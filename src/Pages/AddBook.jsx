@@ -9,6 +9,7 @@ export default function AddBook({ onAddBook, onCancel }) {
     category: "Fiction",
     price: "",
     isbn: "",
+    rating: "5",
     cover: "",
     description: "",
   });
@@ -38,7 +39,7 @@ export default function AddBook({ onAddBook, onCancel }) {
       ...formData,
       id: Date.now(),
       price: parseFloat(formData?.price || 0),
-      rating: 5, // default rating for new books
+      rating: Number(formData?.rating || 5),
     });
   };
 
@@ -173,6 +174,28 @@ export default function AddBook({ onAddBook, onCancel }) {
                 className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#2e84b3] outline-none"
               />
             </div>
+            {/*Rating dropdown */}
+            <div className="space-y-2">
+              <label
+                htmlFor="rating"
+                className="text-sm font-semibold text-gray-700"
+              >
+                Rating (1-5 stars)
+              </label>
+              <select
+                id="rating"
+                name="rating"
+                value={formData?.rating || "5"}
+                onChange={handleChange}
+                className="w-full py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#2e84b3] outline-none"
+              >
+                <option value="5">5 Stars - Amazing</option>
+                <option value="4">4 Stars - Very Good</option>
+                <option value="3">3 Stars - Good</option>
+                <option value="2">2 Stars - Fair</option>
+                <option value="1">1 Stars - Poor</option>
+              </select>
+            </div>
             {/* Cover Image URL */}
             <div className="space-y-2">
               <label
@@ -199,7 +222,7 @@ export default function AddBook({ onAddBook, onCancel }) {
           {/* Description - Full Width */}
           <div className="space-y-2">
             <label
-              htmlFor="decription"
+              htmlFor="description"
               className="text-sm font-semibold text-gray-700"
             >
               Description
