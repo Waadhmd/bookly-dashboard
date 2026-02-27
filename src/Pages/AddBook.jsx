@@ -60,11 +60,14 @@ export default function AddBook({ onAddBook, onCancel }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/*Title */}
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">
+              <label
+                htmlFor="title"
+                className="text-sm font-semibold text-gray-700"
+              >
                 Book Title
               </label>
               <input
-                required
+                id="title"
                 name="title"
                 value={formData?.title}
                 onChange={handleChange}
@@ -83,11 +86,14 @@ export default function AddBook({ onAddBook, onCancel }) {
             </div>
             {/*Author */}
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">
+              <label
+                htmlFor="author"
+                className="text-sm font-semibold text-gray-700"
+              >
                 Author
               </label>
               <input
-                required
+                id="author"
                 name="author"
                 value={formData?.author}
                 onChange={handleChange}
@@ -106,10 +112,14 @@ export default function AddBook({ onAddBook, onCancel }) {
             </div>
             {/*Category dropdown */}
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">
+              <label
+                htmlFor="category"
+                className="text-sm font-semibold text-gray-700"
+              >
                 Category
               </label>
               <select
+                id="category"
                 name="category"
                 value={formData?.category}
                 onChange={handleChange}
@@ -117,14 +127,19 @@ export default function AddBook({ onAddBook, onCancel }) {
               >
                 <option>Fiction</option>
                 <option>Classic</option>
+                <option>Non-Fiction</option>
               </select>
             </div>
             {/*Price */}
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">
+              <label
+                htmlFor="price"
+                className="text-sm font-semibold text-gray-700"
+              >
                 Price ($)
               </label>
               <input
+                id="price"
                 type="number"
                 step="0.01"
                 name="price"
@@ -143,10 +158,14 @@ export default function AddBook({ onAddBook, onCancel }) {
             </div>
             {/* ISBN */}
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">
+              <label
+                htmlFor="isbn"
+                className="text-sm font-semibold text-gray-700"
+              >
                 ISBN
               </label>
               <input
+                id="isbn"
                 name="isbn"
                 value={formData?.isbn}
                 onChange={handleChange}
@@ -156,7 +175,10 @@ export default function AddBook({ onAddBook, onCancel }) {
             </div>
             {/* Cover Image URL */}
             <div className="space-y-2">
-              <label className="text-sm font-semibold text-gray-700">
+              <label
+                htmlFor="cover"
+                className="text-sm font-semibold text-gray-700"
+              >
                 Cover Image URL
               </label>
               <div className="relative">
@@ -164,6 +186,7 @@ export default function AddBook({ onAddBook, onCancel }) {
                   <Camera size={16} />
                 </span>
                 <input
+                  id="cover"
                   name="cover"
                   value={formData?.cover}
                   onChange={handleChange}
@@ -175,10 +198,14 @@ export default function AddBook({ onAddBook, onCancel }) {
           </div>
           {/* Description - Full Width */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700">
+            <label
+              htmlFor="decription"
+              className="text-sm font-semibold text-gray-700"
+            >
               Description
             </label>
             <textarea
+              id="description"
               name="description"
               value={formData?.description}
               onChange={handleChange}
